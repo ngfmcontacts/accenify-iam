@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAM Services — Accenify IAM</title>
+  <meta name="description" content="Accenify IAM's full range of Identity and Access Management services: IGA, PAM, Zero Trust, SSO, MFA, and compliance readiness." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="nav-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">A</span><span class="logo-text">Accenify <span class="logo-iam">IAM</span></span></a>
+      <nav class="nav-links">
+        <a href="services.html" class="active">Services</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="btn-nav">Get in Touch</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="services.html">Services</a><a href="case-studies.html">Case Studies</a><a href="about.html">About</a><a href="contact.html">Get in Touch</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-label">Our Services</div>
+      <h1>IAM expertise across every dimension</h1>
+      <p>We deliver identity programs that protect your organization, enable your workforce, and satisfy your auditors — at any scale.</p>
+    </div>
+  </section>
+
+  <section class="service-detail" id="iga">
+    <div class="container service-detail-inner">
+      <div class="service-detail-text">
+        <div class="service-number">01</div>
+        <h2>Identity Governance &amp; Administration</h2>
+        <p>Effective IGA is the backbone of access control. We help you implement and optimise IGA platforms that automate the full identity lifecycle — from onboarding and role assignment through periodic review to offboarding.</p>
+        <ul class="service-features">
+          <li>Role-based access control (RBAC) &amp; role mining</li>
+          <li>Access certification campaigns &amp; remediation</li>
+          <li>Segregation of duties (SoD) conflict detection</li>
+          <li>Automated provisioning &amp; deprovisioning</li>
+          <li>Joiners, movers &amp; leavers process design</li>
+          <li>SailPoint IdentityNow/IIQ, Saviynt, One Identity</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss IGA</a>
+      </div>
+      <div class="service-detail-visual iga-visual">
+        <div class="visual-diagram">
+          <div class="diagram-node top">New Employee</div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-node mid">Identity Lifecycle Engine</div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-row">
+            <div class="diagram-node small">HR System</div>
+            <div class="diagram-node small accent">Access Granted</div>
+            <div class="diagram-node small">Directory</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-detail alt" id="pam">
+    <div class="container service-detail-inner">
+      <div class="service-detail-visual pam-visual">
+        <div class="visual-diagram">
+          <div class="diagram-node top accent">Privileged Account</div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-node mid">PAM Vault</div>
+          <div class="diagram-arrow">↓</div>
+          <div class="diagram-row">
+            <div class="diagram-node small">Session Recording</div>
+            <div class="diagram-node small">Credential Rotation</div>
+          </div>
+        </div>
+      </div>
+      <div class="service-detail-text">
+        <div class="service-number">02</div>
+        <h2>Privileged Access Management</h2>
+        <p>Privileged accounts are the keys to your kingdom. Compromised admin credentials are the leading cause of serious breaches. Accenify IAM architects PAM solutions that vault credentials, enforce least privilege, and create a full audit trail for every privileged session.</p>
+        <ul class="service-features">
+          <li>Privileged credential vaulting &amp; rotation</li>
+          <li>Just-in-time (JIT) access provisioning</li>
+          <li>Session monitoring, recording &amp; alerting</li>
+          <li>Endpoint privilege management (EPM)</li>
+          <li>Cloud entitlement management (CIEM)</li>
+          <li>CyberArk, BeyondTrust, Delinea deployments</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss PAM</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-detail" id="zerotrust">
+    <div class="container service-detail-inner">
+      <div class="service-detail-text">
+        <div class="service-number">03</div>
+        <h2>Zero Trust Architecture</h2>
+        <p>The perimeter is gone. Zero Trust means every access request — regardless of network location — is continuously verified against identity, device posture, and context. We design and implement Zero Trust frameworks aligned to NIST 800-207 and tailored to your environment.</p>
+        <ul class="service-features">
+          <li>Zero Trust maturity assessment &amp; gap analysis</li>
+          <li>Micro-segmentation strategy</li>
+          <li>Continuous authentication &amp; adaptive access</li>
+          <li>Device trust &amp; endpoint compliance</li>
+          <li>Identity-aware proxy configuration</li>
+          <li>Microsoft Entra, Zscaler, Google BeyondCorp</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss Zero Trust</a>
+      </div>
+      <div class="service-detail-visual zt-visual">
+        <div class="zt-rings">
+          <div class="zt-ring outer"><span>Network</span></div>
+          <div class="zt-ring mid"><span>Application</span></div>
+          <div class="zt-ring inner"><span>Identity</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-detail alt" id="iam-strategy">
+    <div class="container service-detail-inner">
+      <div class="service-detail-visual strategy-visual">
+        <div class="roadmap-steps">
+          <div class="roadmap-step"><span class="rs-num">1</span><span class="rs-text">Assess</span></div>
+          <div class="rs-line"></div>
+          <div class="roadmap-step"><span class="rs-num">2</span><span class="rs-text">Design</span></div>
+          <div class="rs-line"></div>
+          <div class="roadmap-step"><span class="rs-num">3</span><span class="rs-text">Deploy</span></div>
+          <div class="rs-line"></div>
+          <div class="roadmap-step"><span class="rs-num">4</span><span class="rs-text">Optimise</span></div>
+        </div>
+      </div>
+      <div class="service-detail-text">
+        <div class="service-number">04</div>
+        <h2>IAM Strategy &amp; Roadmap</h2>
+        <p>Before selecting a platform, you need a plan. Our strategy practice runs vendor-neutral maturity assessments, defines target-state architectures, and produces a prioritised roadmap that aligns investment with business risk.</p>
+        <ul class="service-features">
+          <li>IAM maturity assessment (CMMI-aligned)</li>
+          <li>Current-state discovery &amp; gap analysis</li>
+          <li>Target operating model design</li>
+          <li>Business case &amp; vendor selection support</li>
+          <li>Programme governance &amp; change management</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss Strategy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-detail" id="sso-mfa">
+    <div class="container service-detail-inner">
+      <div class="service-detail-text">
+        <div class="service-number">05</div>
+        <h2>SSO &amp; MFA Implementation</h2>
+        <p>Frictionless, secure access starts with getting SSO and MFA right. We implement federated identity solutions that consolidate your application estate behind a single sign-on layer with adaptive, risk-based authentication.</p>
+        <ul class="service-features">
+          <li>SAML 2.0, OAuth 2.0 &amp; OIDC integration</li>
+          <li>Adaptive MFA with risk-based step-up</li>
+          <li>Passwordless authentication programs</li>
+          <li>Legacy application integration via proxy</li>
+          <li>Okta, Microsoft Entra, Ping, ForgeRock</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss SSO/MFA</a>
+      </div>
+      <div class="service-detail-visual mfa-visual">
+        <div class="mfa-flow">
+          <div class="mfa-step">User</div>
+          <div class="mfa-arrow">→</div>
+          <div class="mfa-step accent">SSO Portal</div>
+          <div class="mfa-arrow">→</div>
+          <div class="mfa-step">MFA Check</div>
+          <div class="mfa-arrow">→</div>
+          <div class="mfa-step success">Access</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-detail alt" id="compliance">
+    <div class="container service-detail-inner">
+      <div class="service-detail-visual compliance-visual">
+        <div class="compliance-badges">
+          <div class="comp-badge">GDPR</div>
+          <div class="comp-badge">SOX</div>
+          <div class="comp-badge">HIPAA</div>
+          <div class="comp-badge">ISO 27001</div>
+          <div class="comp-badge">CMMC</div>
+          <div class="comp-badge">FFIEC</div>
+        </div>
+      </div>
+      <div class="service-detail-text">
+        <div class="service-number">06</div>
+        <h2>Compliance &amp; Audit Readiness</h2>
+        <p>Regulatory obligations are not optional. We align your IAM controls to the frameworks your auditors care about, automate evidence collection, and ensure you can demonstrate compliance at any moment — not just during audit season.</p>
+        <ul class="service-features">
+          <li>Access review automation for SOX &amp; CCPA</li>
+          <li>Control mapping to ISO 27001 &amp; NIST CSF</li>
+          <li>CMMC &amp; state privacy law assessment</li>
+          <li>Audit evidence pack preparation</li>
+          <li>Remediation program management</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss Compliance</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-detail" id="passwordless">
+    <div class="container service-detail-inner">
+      <div class="service-detail-text">
+        <div class="service-number">07</div>
+        <h2>Passwordless Authentication</h2>
+        <p>Passwords are the weakest link in your identity chain — phishable, reusable, and expensive to manage. Accenify IAM designs and delivers passwordless programs that replace the password entirely with cryptographic, user-friendly authentication — eliminating credential-based attacks while making life easier for your workforce.</p>
+        <p>Whether you're starting with passkeys for consumer-facing apps or deploying FIDO2 hardware keys for privileged users, we architect the right approach for your environment and user population.</p>
+        <ul class="service-features">
+          <li>FIDO2 / WebAuthn passkey strategy &amp; deployment</li>
+          <li>Windows Hello for Business &amp; platform authenticators</li>
+          <li>Hardware security keys (YubiKey, FEITIAN) for high-assurance roles</li>
+          <li>Certificate-based authentication (CBA) for legacy environments</li>
+          <li>Magic link &amp; biometric authentication for consumer apps</li>
+          <li>Phishing-resistant MFA uplift as a stepping stone to full passwordless</li>
+          <li>Microsoft Entra, Okta, Ping &amp; ForgeRock passwordless configuration</li>
+          <li>User adoption program &amp; helpdesk enablement</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Go Passwordless</a>
+      </div>
+      <div class="service-detail-visual passwordless-visual">
+        <div class="pl-diagram">
+          <div class="pl-old">
+            <div class="pl-old-label">Old way</div>
+            <div class="pl-step strike">Username</div>
+            <div class="pl-step strike">Password</div>
+            <div class="pl-step strike">SMS OTP</div>
+            <div class="pl-bad">Phishable ✗</div>
+          </div>
+          <div class="pl-arrow-mid">→</div>
+          <div class="pl-new">
+            <div class="pl-new-label">Passwordless</div>
+            <div class="pl-step accent">Passkey / FIDO2</div>
+            <div class="pl-step accent">Biometric</div>
+            <div class="pl-step accent">Hardware Key</div>
+            <div class="pl-good">Phishing-resistant ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="passwordless-stats">
+    <div class="container">
+      <div class="pl-stats-grid">
+        <div class="pl-stat-card">
+          <div class="pl-stat-num">80%</div>
+          <div class="pl-stat-label">of breaches involve compromised credentials</div>
+        </div>
+        <div class="pl-stat-card">
+          <div class="pl-stat-num">3×</div>
+          <div class="pl-stat-label">faster sign-in vs username &amp; password</div>
+        </div>
+        <div class="pl-stat-card">
+          <div class="pl-stat-num">~$85</div>
+          <div class="pl-stat-label">average cost of a single password reset</div>
+        </div>
+        <div class="pl-stat-card">
+          <div class="pl-stat-num">0</div>
+          <div class="pl-stat-label">successful phishing attacks on FIDO2 credentials</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Not sure where to start?</h2>
+      <p>A 30-minute discovery call is free. We'll identify your biggest IAM gaps and suggest a practical first step.</p>
+      <a href="contact.html" class="btn-primary btn-light">Book Discovery Call</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">A</span><span class="logo-text">Accenify <span class="logo-iam">IAM</span></span></a>
+        <p>Expert Identity &amp; Access Management consultancy.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Services</h4><a href="services.html#iga">Identity Governance</a><a href="services.html#pam">Privileged Access</a><a href="services.html#zerotrust">Zero Trust</a><a href="services.html#sso-mfa">SSO &amp; MFA</a><a href="services.html#compliance">Compliance</a><a href="services.html#passwordless">Passwordless</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="case-studies.html">Case Studies</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Get in Touch</h4><a href="mailto:hello@accenify.com">hello@accenify.com</a><a href="contact.html">Contact Form</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><span>© 2025 Accenify IAM. All rights reserved.</span><span>accenify.com</span></div></div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

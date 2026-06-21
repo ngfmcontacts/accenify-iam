@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Studies — Accenify IAM</title>
+  <meta name="description" content="Real-world IAM transformations delivered by Accenify IAM — read our client case studies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="nav-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">A</span><span class="logo-text">Accenify <span class="logo-iam">IAM</span></span></a>
+      <nav class="nav-links">
+        <a href="services.html">Services</a>
+        <a href="case-studies.html" class="active">Case Studies</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="btn-nav">Get in Touch</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="services.html">Services</a><a href="case-studies.html">Case Studies</a><a href="about.html">About</a><a href="contact.html">Get in Touch</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-label">Case Studies</div>
+      <h1>The kind of work we do</h1>
+      <p>These scenarios reflect the real IAM challenges we solve. We're actively taking on first clients — your engagement could be the next story here.</p>
+    </div>
+  </section>
+
+  <section class="cases-full-section">
+    <div class="container">
+      <div class="cases-filter">
+        <button class="filter-btn active" onclick="filterCases('all', this)">All</button>
+        <button class="filter-btn" onclick="filterCases('Financial Services', this)">Financial Services</button>
+        <button class="filter-btn" onclick="filterCases('Healthcare', this)">Healthcare</button>
+        <button class="filter-btn" onclick="filterCases('Manufacturing', this)">Manufacturing</button>
+        <button class="filter-btn" onclick="filterCases('Public Sector', this)">Public Sector</button>
+        <button class="filter-btn" onclick="filterCases('Retail', this)">Retail</button>
+      </div>
+      <div class="cases-full-grid" id="casesGrid">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Study Modal -->
+  <div class="modal-overlay" id="caseModal" onclick="closeModal(event)">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" onclick="document.getElementById('caseModal').classList.remove('open')">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <h2>Want results like these?</h2>
+      <p>Tell us about your IAM challenge and we'll outline how we'd approach it.</p>
+      <a href="contact.html" class="btn-primary btn-light">Start the Conversation</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">A</span><span class="logo-text">Accenify <span class="logo-iam">IAM</span></span></a>
+        <p>Expert Identity &amp; Access Management consultancy.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Services</h4><a href="services.html#iga">Identity Governance</a><a href="services.html#pam">Privileged Access</a><a href="services.html#zerotrust">Zero Trust</a><a href="services.html#sso-mfa">SSO &amp; MFA</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="case-studies.html">Case Studies</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Get in Touch</h4><a href="mailto:hello@accenify.com">hello@accenify.com</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><span>© 2025 Accenify IAM. All rights reserved.</span><span>accenify.com</span></div></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/supabase-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    let allCases = [];
+    let activeFilter = 'all';
+
+    function renderCases(cases) {
+      const grid = document.getElementById('casesGrid');
+      if (!cases.length) {
+        grid.innerHTML = '<p class="no-cases">No case studies in this category yet.</p>';
+        return;
+      }
+      grid.innerHTML = cases.map(c => `
+        <div class="case-card-full" id="${c.id}" onclick="openCase('${c.id}')">
+          <div class="case-tag">${c.industry}</div>
+          <h3>${c.title}</h3>
+          <p>${c.summary}</p>
+          <div class="case-meta">
+            <span class="case-partner">${c.partner}</span>
+            <span class="case-outcome-badge">${c.outcome}</span>
+          </div>
+          <div class="case-services">
+            ${(c.services||[]).map(s=>`<span class="service-tag">${s}</span>`).join('')}
+          </div>
+          <span class="card-link" style="margin-top:1rem; display:block;">Read full story →</span>
+        </div>
+      `).join('');
+    }
+
+    function filterCases(industry, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = industry;
+      const filtered = industry === 'all' ? allCases : allCases.filter(c => c.industry === industry);
+      renderCases(filtered);
+    }
+
+    function openCase(id) {
+      const c = allCases.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('modalContent').innerHTML = `
+        <div class="modal-tag">${c.industry}</div>
+        <h2 style="margin:0.5rem 0 1rem;">${c.title}</h2>
+        <div class="modal-meta">
+          <span><strong>Partner / Client:</strong> ${c.partner}</span>
+          <span><strong>Platform:</strong> ${c.platform || 'Multiple'}</span>
+        </div>
+        <div class="modal-section"><h4>Challenge</h4><p>${c.challenge}</p></div>
+        <div class="modal-section"><h4>Our Approach</h4><p>${c.approach}</p></div>
+        <div class="modal-section"><h4>Outcomes</h4>
+          <ul class="outcome-list">${(c.outcomes||[c.outcome]).map(o=>`<li>${o}</li>`).join('')}</ul>
+        </div>
+        <div class="case-services" style="margin-top:1.5rem;">
+          ${(c.services||[]).map(s=>`<span class="service-tag">${s}</span>`).join('')}
+        </div>
+      `;
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('caseModal')) {
+        document.getElementById('caseModal').classList.remove('open');
+      }
+    }
+
+    // Load from Supabase then render
+    (async () => {
+      const grid = document.getElementById('casesGrid');
+      grid.innerHTML = '<p style="text-align:center;padding:2rem;color:#8b7da0;">Loading...</p>';
+      try {
+        allCases = await getCaseStudies();
+        renderCases(allCases);
+        if (window.location.hash) {
+          const id = window.location.hash.slice(1);
+          setTimeout(() => openCase(id), 200);
+        }
+      } catch(e) {
+        console.error('Failed to load cases:', e);
+        grid.innerHTML = '<p class="no-cases">Unable to load case studies right now.</p>';
+      }
+    })();
+  </script>
+</body>
+</html>

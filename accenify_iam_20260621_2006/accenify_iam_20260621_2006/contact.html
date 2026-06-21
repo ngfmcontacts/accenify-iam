@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Accenify IAM</title>
+  <meta name="description" content="Get in touch with Accenify IAM — expert Identity and Access Management consultancy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="nav-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">A</span><span class="logo-text">Accenify <span class="logo-iam">IAM</span></span></a>
+      <nav class="nav-links">
+        <a href="services.html">Services</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="btn-nav active">Get in Touch</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="services.html">Services</a><a href="case-studies.html">Case Studies</a><a href="about.html">About</a><a href="contact.html">Get in Touch</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-label">Get in Touch</div>
+      <h1>Let's talk identity.</h1>
+      <p>Whether you have a defined project or an open question, we'd love to hear from you. Fill in the form and we'll respond within one business day.</p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container contact-inner">
+      <div class="contact-info">
+        <h3>What happens next?</h3>
+        <div class="contact-steps">
+          <div class="contact-step">
+            <div class="step-num">1</div>
+            <div>
+              <strong>We review your enquiry</strong>
+              <p>A senior consultant reads every submission — no generic auto-responses.</p>
+            </div>
+          </div>
+          <div class="contact-step">
+            <div class="step-num">2</div>
+            <div>
+              <strong>We get back to you within 24 hours</strong>
+              <p>We'll suggest a time for a 30-minute discovery call, or answer directly if your question is specific.</p>
+            </div>
+          </div>
+          <div class="contact-step">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Discovery call — completely free</strong>
+              <p>We'll learn about your environment, challenges, and goals. No pitch, no pressure.</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <span class="cd-label">Email</span>
+            <a href="mailto:hello@accenify.com">hello@accenify.com</a>
+          </div>
+          <div class="contact-detail-item">
+            <span class="cd-label">Website</span>
+            <span>accenify.com</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper">
+        <form
+          name="enquiry"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          action="/thank-you.html"
+          class="contact-form"
+          id="contactForm"
+        >
+          <input type="hidden" name="form-name" value="enquiry" />
+          <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First name *</label>
+              <input type="text" id="firstName" name="first_name" required placeholder="Jane" />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last name *</label>
+              <input type="text" id="lastName" name="last_name" required placeholder="Smith" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Work email *</label>
+            <input type="email" id="email" name="email" required placeholder="jane@yourcompany.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company / Organization *</label>
+            <input type="text" id="company" name="company" required placeholder="Acme Corporation" />
+          </div>
+
+          <div class="form-group">
+            <label for="jobTitle">Job title</label>
+            <input type="text" id="jobTitle" name="job_title" placeholder="CISO / IT Director / IAM Manager" />
+          </div>
+
+          <div class="form-group">
+            <label for="companySize">Organization size</label>
+            <select id="companySize" name="company_size">
+              <option value="">Select...</option>
+              <option value="1-100">1–100 employees</option>
+              <option value="101-500">101–500 employees</option>
+              <option value="501-2000">501–2,000 employees</option>
+              <option value="2001-10000">2,001–10,000 employees</option>
+              <option value="10000+">10,000+ employees</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="serviceInterest">Service area of interest</label>
+            <select id="serviceInterest" name="service_interest">
+              <option value="">Select...</option>
+              <option value="IGA">Identity Governance &amp; Administration</option>
+              <option value="PAM">Privileged Access Management</option>
+              <option value="Zero Trust">Zero Trust Architecture</option>
+              <option value="IAM Strategy">IAM Strategy &amp; Roadmap</option>
+              <option value="SSO/MFA">SSO &amp; MFA Implementation</option>
+              <option value="Passwordless">Passwordless Authentication</option>
+              <option value="Compliance">Compliance &amp; Audit Readiness</option>
+              <option value="Not Sure">Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="currentPlatform">Current IAM platform(s), if any</label>
+            <input type="text" id="currentPlatform" name="current_platform" placeholder="e.g. Active Directory, Okta, None" />
+          </div>
+
+          <div class="form-group">
+            <label for="timeline">Project timeline</label>
+            <select id="timeline" name="timeline">
+              <option value="">Select...</option>
+              <option value="Immediate">Immediate (within 1 month)</option>
+              <option value="Soon">Soon (1–3 months)</option>
+              <option value="Planning">Planning phase (3–6 months)</option>
+              <option value="Future">Future consideration (6+ months)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Tell us about your challenge *</label>
+            <textarea id="message" name="message" required rows="5" placeholder="Describe your current situation, what you're trying to achieve, or the problem you're facing..."></textarea>
+          </div>
+
+          <div class="form-group form-checkbox">
+            <label class="checkbox-label">
+              <input type="checkbox" name="consent" required />
+              <span>I agree to Accenify IAM processing my data to respond to this enquiry. We will never sell your data or send unsolicited marketing. *</span>
+            </label>
+          </div>
+
+
+          <button type="submit" class="btn-primary btn-full" id="submitBtn">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">A</span><span class="logo-text">Accenify <span class="logo-iam">IAM</span></span></a>
+        <p>Expert Identity &amp; Access Management consultancy.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Services</h4><a href="services.html#iga">Identity Governance</a><a href="services.html#pam">Privileged Access</a><a href="services.html#zerotrust">Zero Trust</a><a href="services.html#passwordless">Passwordless</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="case-studies.html">Case Studies</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Get in Touch</h4><a href="mailto:hello@accenify.com">hello@accenify.com</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><span>© 2025 Accenify IAM. All rights reserved.</span><span>accenify.com</span></div></div>
+  </footer>
+
+  <!-- Firebase — mirror submissions to Firestore -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getFirestore, addDoc, collection, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+    const app = initializeApp({
+      apiKey: "AIzaSyCqOLdme6miP7EoOtorH8QXoFzvAk8WA4g",
+      authDomain: "accenifyiam.firebaseapp.com",
+      projectId: "accenifyiam",
+      storageBucket: "accenifyiam.firebasestorage.app",
+      messagingSenderId: "391770256922",
+      appId: "1:391770256922:web:336f84aca411c46a9a83a3"
+    });
+    const db = getFirestore(app);
+
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      // Let Netlify handle the form — we just also save to Firebase
+      try {
+        await addDoc(collection(db, 'submissions'), {
+          firstName:       document.getElementById('firstName')?.value || '',
+          lastName:        document.getElementById('lastName')?.value || '',
+          email:           document.getElementById('email')?.value || '',
+          company:         document.getElementById('company')?.value || '',
+          jobTitle:        document.getElementById('jobTitle')?.value || '',
+          companySize:     document.getElementById('companySize')?.value || '',
+          serviceInterest: document.getElementById('serviceInterest')?.value || '',
+          currentPlatform: document.getElementById('currentPlatform')?.value || '',
+          timeline:        document.getElementById('timeline')?.value || '',
+          message:         document.getElementById('message')?.value || '',
+          status:          'new',
+          createdAt:       serverTimestamp()
+        });
+      } catch(err) {
+        console.warn('Firebase mirror failed:', err);
+        // Silent fail — Netlify Forms still captures it
+      }
+    });
+  </script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

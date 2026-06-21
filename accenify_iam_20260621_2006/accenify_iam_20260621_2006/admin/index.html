@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Accenify IAM — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#6b21a8;--p2:#9333ea;--pd:#1a0533;--b:#2563eb;--t:#0f0a1a;--t2:#4a4060;--t3:#8b7da0;--br:#e5dff0;--sf:#faf8fc;--sw:220px}
+body{font-family:'Inter',sans-serif;background:var(--sf);color:var(--t);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+#LS{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a0533,#0c1a3d)}
+.spin{width:40px;height:40px;border:3px solid rgba(255,255,255,.2);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#LG{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a0533,#0c1a3d);padding:2rem}
+.lcard{background:#fff;border-radius:20px;padding:2.5rem 2rem;width:100%;max-width:380px;box-shadow:0 24px 64px rgba(0,0,0,.4)}
+.llogo{display:flex;align-items:center;gap:10px;margin-bottom:1.75rem;justify-content:center}
+.lm{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,#6b21a8,#2563eb);color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.lt{font-family:'Sora',sans-serif;font-weight:700;font-size:1.1rem;color:#0f0a1a}.lt span{color:#6b21a8}
+.lcard h2{font-size:1.2rem;font-weight:700;text-align:center;margin-bottom:.25rem}
+.lcard>p{font-size:.85rem;color:#4a4060;text-align:center;margin-bottom:1.5rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.8rem;font-weight:600;color:#4a4060;margin-bottom:5px}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#dc2626;padding:9px 12px;border-radius:6px;font-size:.83rem;margin-bottom:1rem;display:none}
+input,select,textarea{width:100%;padding:9px 12px;border:1.5px solid #e5dff0;border-radius:6px;font-family:inherit;font-size:.9rem;color:#0f0a1a;background:#faf8fc;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:#9333ea;background:#fff}
+textarea{resize:vertical;line-height:1.6}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b21a8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:32px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:6px;font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;border:none;transition:opacity .15s}
+.btn-p{background:linear-gradient(135deg,#6b21a8,#2563eb);color:#fff}.btn-p:hover{opacity:.9}.btn-p:disabled{opacity:.5;cursor:not-allowed}
+.btn-g{background:#fff;border:1.5px solid #e5dff0;color:#4a4060}.btn-g:hover{background:#faf8fc}
+.btn-sm{padding:5px 12px;font-size:.78rem}
+.btn-ic{width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:#fff;border:1px solid #e5dff0;cursor:pointer;font-size:13px;color:#4a4060}.btn-ic:hover{background:#faf8fc}
+.btn-full{width:100%;justify-content:center}
+#AP{display:grid;grid-template-columns:var(--sw) 1fr;min-height:100vh}
+.sb{background:#1a0533;color:#fff;display:flex;flex-direction:column;position:fixed;top:0;left:0;width:var(--sw);height:100vh;overflow-y:auto;z-index:50}
+.sb-logo{display:flex;align-items:center;gap:9px;padding:1.25rem 1rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-logo .lm{width:30px;height:30px;font-size:1rem;border-radius:7px;flex-shrink:0}
+.sb-logo span{font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;color:#fff}
+.sb-logo span em{color:#c084fc;font-style:normal}
+.sb-sec{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);padding:.85rem 1rem .3rem}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 1rem;font-size:.85rem;font-weight:500;color:rgba(255,255,255,.65);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:background .15s,color .15s;border-right:3px solid transparent}
+.ni:hover{background:rgba(255,255,255,.07);color:#fff}
+.ni.active{background:rgba(147,51,234,.28);color:#fff;border-right-color:#a855f7}
+.nb{margin-left:auto;background:#dc2626;color:#fff;font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:10px}
+.sb-ft{margin-top:auto;padding:1rem;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:.5rem}
+.sb-ft a,.sb-ft button{font-size:.8rem;color:rgba(255,255,255,.5);text-decoration:none;background:none;border:none;cursor:pointer;text-align:left;padding:0}.sb-ft a:hover,.sb-ft button:hover{color:rgba(255,255,255,.9)}
+.sb-user{font-size:.75rem;color:rgba(255,255,255,.4);word-break:break-all;margin-bottom:.25rem}
+.mn{margin-left:var(--sw);display:flex;flex-direction:column;min-height:100vh;overflow:visible}
+.tb{background:#fff;border-bottom:1px solid #e5dff0;padding:.875rem 1.75rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;gap:1rem}
+.tb-t{font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;color:#0f0a1a;white-space:nowrap}
+.ac{padding:1.75rem;flex:1;max-width:1100px;overflow:visible}
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem}
+.sc{background:#fff;border:1px solid #e5dff0;border-radius:10px;padding:1.1rem 1.25rem}
+.sc .sl{font-size:.75rem;font-weight:600;color:#8b7da0;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem}
+.sc .sv{font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:700;color:#6b21a8;line-height:1}
+.tw{background:#fff;border:1px solid #e5dff0;border-radius:10px;overflow-x:auto;overflow-y:visible;margin-bottom:1.5rem}
+.th{padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5dff0;flex-wrap:nowrap;gap:1rem}
+.th h3{font-size:.95rem;font-weight:700;white-space:nowrap}
+.th>div{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.ts{padding:7px 12px;border:1px solid #e5dff0;border-radius:6px;font-size:.83rem;width:200px;outline:none}.ts:focus{border-color:#9333ea}
+table{width:100%;border-collapse:collapse;table-layout:auto}
+th{background:#faf8fc;padding:.65rem 1rem;text-align:left;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8b7da0;border-bottom:1px solid #e5dff0;white-space:nowrap}
+td{padding:.8rem 1rem;border-bottom:1px solid #e5dff0;font-size:.85rem;color:#0f0a1a;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#faf8fc}
+.tt{font-weight:600;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm{color:#8b7da0;font-size:.8rem}
+.ta{display:flex;gap:6px;justify-content:flex-end}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:12px}
+.b-ind{background:#dbeafe;color:#1e3a8a}.b-new{background:#fef3c7;color:#92400e}
+.b-reviewed{background:#d1fae5;color:#064e3b}.b-responded{background:#dbeafe;color:#1e3a8a}
+.b-archived{background:#e5dff0;color:#8b7da0}.b-pub{background:#d1fae5;color:#064e3b}.b-draft{background:#fef3c7;color:#78350f}
+.do{position:fixed;inset:0;background:rgba(15,10,26,.55);z-index:200;display:none}.do.open{display:block}
+.dr{position:fixed;top:0;right:0;width:580px;max-width:100%;height:100vh;background:#fff;z-index:201;box-shadow:-8px 0 32px rgba(0,0,0,.15);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.4,0,.2,1)}.dr.open{transform:translateX(0)}
+.dh{padding:1.25rem 1.5rem;border-bottom:1px solid #e5dff0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.dh h3{font-size:1rem;font-weight:700}
+.db{flex:1;overflow-y:auto;padding:1.5rem}
+.df{padding:1rem 1.5rem;border-top:1px solid #e5dff0;display:flex;gap:.75rem;justify-content:flex-end;flex-shrink:0;background:#fff}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ff{grid-column:1/-1}
+.fgl{font-size:.8rem;font-weight:600;color:#4a4060;display:block;margin-bottom:5px}
+.fh{font-size:.73rem;color:#8b7da0;margin-top:3px}
+hr.fd{grid-column:1/-1;border:none;border-top:1px solid #e5dff0;margin:.25rem 0}
+#toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:999;display:flex;flex-direction:column;gap:.5rem}
+.ti{background:#1a0533;color:#fff;padding:10px 18px;border-radius:10px;font-size:.85rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.25);animation:tin .25s ease}
+.ti.success{background:#065f46}.ti.error{background:#dc2626}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sec{display:none}.sec.active{display:block;width:100%}
+.scard{background:#fff;border:1px solid #e5dff0;border-radius:10px;padding:1.5rem;margin-bottom:1.25rem}
+.scard h3{font-size:.95rem;font-weight:700;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid #e5dff0}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.sd{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.sfl label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#8b7da0;display:block;margin-bottom:2px}
+.sfl p{font-size:.88rem}
+.smsg{grid-column:1/-1;background:#faf8fc;border-radius:6px;padding:.875rem;font-size:.88rem;line-height:1.65;border-left:3px solid #9333ea}
+</style>
+</head>
+<body>
+
+<div id="LS"><div class="spin"></div></div>
+
+<div id="LG" style="display:none">
+  <div class="lcard">
+    <div class="llogo"><div class="lm">A</div><div class="lt">Accenify <span>IAM</span></div></div>
+    <h2>Admin Login</h2>
+    <p>Sign in to manage your website content</p>
+    <div class="err" id="LE"></div>
+    <div class="fg"><label>Email</label><input type="email" id="EM" placeholder="admin@accenify.com" autocomplete="email"/></div>
+    <div class="fg"><label>Password</label><input type="password" id="PW" placeholder="••••••••" autocomplete="current-password"/></div>
+    <button class="btn btn-p btn-full" id="LB" onclick="doLogin()">Sign In</button>
+    <p style="margin-top:1.25rem;font-size:.78rem;color:#8b7da0;text-align:center"><a href="../index.html" style="color:#6b21a8">← Back to site</a></p>
+  </div>
+</div>
+
+<div id="AP" style="display:none">
+  <aside class="sb">
+    <div class="sb-logo"><div class="lm">A</div><span>Accenify <em>IAM</em></span></div>
+    <div class="sb-sec">Content</div>
+    <button class="ni active" onclick="nav('dashboard',this)">📊 Dashboard</button>
+    <button class="ni" onclick="nav('cases',this)">📋 Case Studies</button>
+    <button class="ni" onclick="nav('services',this)">⚙️ Services</button>
+    <button class="ni" onclick="nav('blog',this)">📝 Blog / News</button>
+    <button class="ni" onclick="nav('team',this)">👥 Team Members</button>
+    <button class="ni" onclick="nav('certs',this)">🏅 Certifications</button>
+    <div class="sb-sec">Enquiries</div>
+    <button class="ni" onclick="nav('subs',this)">📬 Contact Submissions <span class="nb" id="NB" style="display:none">0</span></button>
+    <div class="sb-sec">Config</div>
+    <button class="ni" onclick="nav('settings',this)">🔧 Site Settings</button>
+    <div class="sb-ft">
+      <div class="sb-user" id="SU"></div>
+      <a href="../index.html" target="_blank">← View live site</a>
+      <button onclick="doLogout()">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="mn">
+    <div class="tb"><div class="tb-t" id="TT">Dashboard</div></div>
+    <div class="ac">
+
+      <div id="s-dashboard" class="sec active">
+        <div class="sr">
+          <div class="sc"><div class="sl">Case Studies</div><div class="sv" id="d1">—</div></div>
+          <div class="sc"><div class="sl">Blog Posts</div><div class="sv" id="d2">—</div></div>
+          <div class="sc"><div class="sl">Team Members</div><div class="sv" id="d3">—</div></div>
+          <div class="sc"><div class="sl">New Enquiries</div><div class="sv" id="d4" style="color:#dc2626">—</div></div>
+        </div>
+        <div class="tw">
+          <div class="th"><h3>Recent Submissions</h3><button class="btn btn-g btn-sm" onclick="nav('subs',document.querySelectorAll('.ni')[7])">View all</button></div>
+          <table><thead><tr><th>Name</th><th>Company</th><th>Service</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody id="DS"><tr><td colspan="5" style="text-align:center;padding:1.5rem;color:#8b7da0">Loading…</td></tr></tbody></table>
+        </div>
+      </div>
+
+      <div id="s-cases" class="sec">
+        <div class="tw">
+          <div class="th"><h3>Case Studies</h3><div><button class="btn btn-p btn-sm" onclick="openDr('case',null)">+ Add</button></div></div>
+          <table><thead><tr><th>Title</th><th>Industry</th><th>Partner</th><th>Platform</th><th>Status</th><th></th></tr></thead>
+          <tbody id="CT"></tbody></table>
+        </div>
+      </div>
+
+      <div id="s-services" class="sec">
+        <div class="tw">
+          <div class="th"><h3>Services</h3><div><button class="btn btn-p btn-sm" onclick="openDr('service',null)">+ Add</button></div></div>
+          <table><thead><tr><th>Title</th><th>Slug</th><th>Order</th><th>Status</th><th></th></tr></thead>
+          <tbody id="ST"></tbody></table>
+        </div>
+      </div>
+
+      <div id="s-blog" class="sec">
+        <div class="tw">
+          <div class="th"><h3>Blog / News</h3><div><button class="btn btn-p btn-sm" onclick="openDr('blog',null)">+ Add Post</button></div></div>
+          <table><thead><tr><th>Title</th><th>Category</th><th>Published</th><th>Status</th><th></th></tr></thead>
+          <tbody id="BT"></tbody></table>
+        </div>
+      </div>
+
+      <div id="s-team" class="sec">
+        <div class="tw">
+          <div class="th"><h3>Team Members</h3><div><button class="btn btn-p btn-sm" onclick="openDr('team',null)">+ Add Member</button></div></div>
+          <table><thead><tr><th>Name</th><th>Role</th><th>Certifications</th><th>Status</th><th></th></tr></thead>
+          <tbody id="TMT"></tbody></table>
+        </div>
+      </div>
+
+      <div id="s-certs" class="sec">
+        <div class="tw">
+          <div class="th"><h3>Certifications</h3><div><button class="btn btn-p btn-sm" onclick="openDr('cert',null)">+ Add</button></div></div>
+          <table><thead><tr><th>Vendor</th><th>Certification</th><th>Description</th><th>Order</th><th></th></tr></thead>
+          <tbody id="CERT"></tbody></table>
+        </div>
+      </div>
+
+      <div id="s-subs" class="sec">
+        <div class="tw">
+          <div class="th"><h3>Contact Submissions</h3><div>
+            <select id="SF" onchange="loadSubs()" style="width:140px;padding:7px 10px;font-size:.83rem;border:1px solid #e5dff0;border-radius:6px">
+              <option value="">All</option><option value="new">New</option><option value="reviewed">Reviewed</option><option value="responded">Responded</option><option value="archived">Archived</option>
+            </select>
+          </div></div>
+          <table><thead><tr><th>Name</th><th>Company</th><th>Service</th><th>Date</th><th>Status</th><th></th></tr></thead>
+          <tbody id="SUBT"></tbody></table>
+        </div>
+      </div>
+
+      <div id="s-settings" class="sec">
+        <div class="scard"><h3>Hero Text</h3>
+          <div class="sg">
+            <div class="fg"><label class="fgl">Line 1</label><input type="text" id="sh1"/></div>
+            <div class="fg"><label class="fgl">Line 2</label><input type="text" id="sh2"/></div>
+            <div class="fg"><label class="fgl">Line 3 (gradient)</label><input type="text" id="sh3"/></div>
+          </div>
+          <div style="margin-top:1rem"><button class="btn btn-p btn-sm" onclick="saveSettings()">Save Settings</button></div>
+        </div>
+        <div class="scard"><h3>Contact Details</h3>
+          <div class="fg"><label class="fgl">Contact Email</label><input type="email" id="se"/></div>
+          <div style="margin-top:1rem"><button class="btn btn-p btn-sm" onclick="saveSettings()">Save Settings</button></div>
+        </div>
+        <div class="scard"><h3>Change Admin Password</h3>
+          <p style="font-size:.85rem;color:#4a4060;margin-bottom:1rem">Go to <strong>Firebase Console → Authentication → Users</strong> → find your email → Reset password.</p>
+          <a href="https://console.firebase.google.com" target="_blank" class="btn btn-g btn-sm">Open Firebase Console →</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div class="do" id="DO" onclick="if(event.target===this)closeDr()"></div>
+<div class="dr" id="DR">
+  <div class="dh"><h3 id="DT">Edit</h3><button class="btn-ic" onclick="closeDr()">✕</button></div>
+  <div class="db" id="DB"></div>
+  <div class="df" id="DF"><button class="btn btn-g" onclick="closeDr()">Cancel</button><button class="btn btn-p" onclick="saveDr()">Save</button></div>
+</div>
+<div id="toast"></div>
+
+<!-- Firebase -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, collection, getDocs, addDoc, updateDoc, deleteDoc, doc, setDoc, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCqOLdme6miP7EoOtorH8QXoFzvAk8WA4g",
+  authDomain: "accenifyiam.firebaseapp.com",
+  projectId: "accenifyiam",
+  storageBucket: "accenifyiam.firebasestorage.app",
+  messagingSenderId: "391770256922",
+  appId: "1:391770256922:web:336f84aca411c46a9a83a3"
+};
+
+const app   = initializeApp(firebaseConfig);
+const auth  = getAuth(app);
+const db    = getFirestore(app);
+
+// ── STATE ──────────────────────────────────────────────
+let _cases=[], _services=[], _blog=[], _team=[], _certs=[], _subs=[];
+let _drType=null, _drRec=null;
+
+// ── AUTH ───────────────────────────────────────────────
+onAuthStateChanged(auth, user => {
+  document.getElementById('LS').style.display = 'none';
+  if (user) {
+    document.getElementById('LG').style.display = 'none';
+    document.getElementById('AP').style.display = 'grid';
+    document.getElementById('SU').textContent = user.email;
+    loadDash();
+    loadSettings();
+  } else {
+    document.getElementById('LG').style.display = 'flex';
+    document.getElementById('AP').style.display = 'none';
+  }
+});
+
+window.doLogin = async () => {
+  const email = document.getElementById('EM').value.trim();
+  const pass  = document.getElementById('PW').value;
+  const btn   = document.getElementById('LB');
+  const err   = document.getElementById('LE');
+  err.style.display = 'none';
+  if (!email || !pass) { err.textContent='Enter your email and password.'; err.style.display='block'; return; }
+  btn.disabled=true; btn.textContent='Signing in…';
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch(e) {
+    err.textContent = e.code === 'auth/invalid-credential' ? 'Incorrect email or password.' : e.message;
+    err.style.display='block'; btn.disabled=false; btn.textContent='Sign In';
+  }
+};
+document.addEventListener('keydown', e => { if(e.key==='Enter' && document.getElementById('LG').style.display!=='none') window.doLogin(); });
+window.doLogout = () => signOut(auth);
+
+// ── FIRESTORE HELPERS ──────────────────────────────────
+async function getAll(col) {
+  const snap = await getDocs(collection(db, col));
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+async function addRec(col, data) {
+  return await addDoc(collection(db, col), { ...data, createdAt: serverTimestamp() });
+}
+async function updateRec(col, id, data) {
+  await updateDoc(doc(db, col, id), { ...data, updatedAt: serverTimestamp() });
+}
+async function deleteRec(col, id) {
+  await deleteDoc(doc(db, col, id));
+}
+async function setRec(col, id, data) {
+  await setDoc(doc(db, col, id), data, { merge: true });
+}
+
+// ── NAVIGATION ─────────────────────────────────────────
+const titles = { dashboard:'Dashboard', cases:'Case Studies', services:'Services', blog:'Blog / News', team:'Team Members', certs:'Certifications', subs:'Contact Submissions', settings:'Site Settings' };
+const loaders = { dashboard:loadDash, cases:loadCases, services:loadServices, blog:loadBlog, team:loadTeam, certs:loadCerts, subs:loadSubs, settings:loadSettings };
+
+window.nav = (name, btn) => {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(b => b.classList.remove('active'));
+  const sec = document.getElementById('s-'+name);
+  if (sec) sec.classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('TT').textContent = titles[name] || name;
+  // Wait for section to be visible before loading data
+  requestAnimationFrame(() => {
+    setTimeout(() => { loaders[name]?.(); }, 50);
+  });
+};
+
+// ── DASHBOARD ──────────────────────────────────────────
+async function loadDash() {
+  try {
+    const [c,b,t,s] = await Promise.all([getAll('cases'),getAll('blog'),getAll('team'),getAll('submissions')]);
+    document.getElementById('d1').textContent = c.length;
+    document.getElementById('d2').textContent = b.length;
+    document.getElementById('d3').textContent = t.length;
+    const nc = s.filter(x=>x.status==='new'||!x.status).length;
+    document.getElementById('d4').textContent = nc;
+    if (nc>0) { const nb=document.getElementById('NB'); nb.textContent=nc; nb.style.display='inline-block'; }
+    const recent = s.slice(0,6);
+    document.getElementById('DS').innerHTML = recent.length
+      ? recent.map(x=>`<tr>
+          <td><b>${esc(x.firstName||'')} ${esc(x.lastName||'')}</b><br><small style="color:#8b7da0">${esc(x.email||'')}</small></td>
+          <td style="color:#8b7da0;font-size:.8rem">${esc(x.company||'—')}</td>
+          <td><span class="badge b-ind">${esc(x.serviceInterest||'—')}</span></td>
+          <td style="color:#8b7da0;font-size:.8rem">${fmtD(x.createdAt)}</td>
+          <td><span class="badge b-${x.status||'new'}">${x.status||'new'}</span></td>
+        </tr>`).join('')
+      : `<tr><td colspan="5" style="text-align:center;padding:1.5rem;color:#8b7da0">No submissions yet</td></tr>`;
+  } catch(e) { toast('Dashboard error: '+e.message,'error'); }
+}
+
+// ── CASE STUDIES ───────────────────────────────────────
+async function loadCases() {
+  const tb = document.getElementById('CT');
+  if (!tb) return;
+  tb.innerHTML = loading(6);
+  try {
+    _cases = await getAll('cases');
+    if (!_cases.length) { tb.innerHTML = eRow(6,'No case studies yet. Click "+ Add" to create one.'); return; }
+    const rows = _cases.map((c,i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><div class="tt">${esc(c.title||'')}</div><div class="tm">${esc(c.partner||'')}</div></td>
+        <td><span class="badge b-ind">${esc(c.industry||'')}</span></td>
+        <td class="tm">${esc(c.partner||'—')}</td>
+        <td class="tm">${esc(c.platform||'—')}</td>
+        <td><span class="badge b-${c.published!==false?'pub':'draft'}">${c.published!==false?'Published':'Draft'}</span></td>
+        <td class="ta">
+          <button class="btn-ic" onclick="editRec('case',${i})">✏️</button>
+          <button class="btn-ic" onclick="delRec('cases','${c.id}',loadCases)">🗑️</button>
+        </td>`;
+      return tr;
+    });
+    tb.innerHTML = '';
+    rows.forEach(r => tb.appendChild(r));
+    // Force repaint
+    tb.closest('table').style.display = 'none';
+    tb.closest('table').offsetHeight;
+    tb.closest('table').style.display = '';
+  } catch(e) { tb.innerHTML = eRow(6,'Error: '+e.message); toast(e.message,'error'); }
+}
+
+// ── SERVICES ───────────────────────────────────────────
+async function loadServices() {
+  const tb = document.getElementById('ST');
+  tb.innerHTML = loading(5);
+  try {
+    _services = await getAll('services');
+    _services.sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0));
+    if (!_services.length) { tb.innerHTML = eRow(5,'No services found.'); return; }
+    const srows = _services.map((s,i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="tt">${esc(s.title||'')}</td>
+        <td class="tm">${esc(s.slug||'')}</td>
+        <td class="tm">${s.sortOrder||0}</td>
+        <td><span class="badge b-${s.published!==false?'pub':'draft'}">${s.published!==false?'Published':'Draft'}</span></td>
+        <td class="ta">
+          <button class="btn-ic" onclick="editRec('service',${i})">✏️</button>
+          <button class="btn-ic" onclick="delRec('services','${s.id}',loadServices)">🗑️</button>
+        </td>`;
+      return tr;
+    });
+    tb.innerHTML = '';
+    srows.forEach(r => tb.appendChild(r));
+    tb.closest('table').style.display = 'none';
+    tb.closest('table').offsetHeight;
+    tb.closest('table').style.display = '';
+  } catch(e) { tb.innerHTML = eRow(5,'Error: '+e.message); toast(e.message,'error'); }
+}
+
+// ── BLOG ───────────────────────────────────────────────
+async function loadBlog() {
+  const tb = document.getElementById('BT');
+  tb.innerHTML = loading(5);
+  try {
+    _blog = await getAll('blog');
+    if (!_blog.length) { tb.innerHTML = eRow(5,'No posts yet.'); return; }
+    tb.innerHTML = _blog.map((p,i) => `<tr>
+      <td class="tt">${esc(p.title||'')}</td>
+      <td class="tm">${esc(p.category||'—')}</td>
+      <td class="tm">${p.publishedAt?fmtD(p.publishedAt):'—'}</td>
+      <td><span class="badge b-${p.published?'pub':'draft'}">${p.published?'Published':'Draft'}</span></td>
+      <td class="ta">
+        <button class="btn-ic" onclick="editRec('blog',${i})">✏️</button>
+        <button class="btn-ic" onclick="delRec('blog','${p.id}',loadBlog)">🗑️</button>
+      </td></tr>`).join('');
+  } catch(e) { tb.innerHTML = eRow(5,'Error: '+e.message); toast(e.message,'error'); }
+}
+
+// ── TEAM ───────────────────────────────────────────────
+async function loadTeam() {
+  const tb = document.getElementById('TMT');
+  tb.innerHTML = loading(5);
+  try {
+    _team = await getAll('team');
+    _team.sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0));
+    if (!_team.length) { tb.innerHTML = eRow(5,'No team members yet.'); return; }
+    tb.innerHTML = _team.map((m,i) => `<tr>
+      <td class="tt">${esc(m.name||'')}</td>
+      <td class="tm">${esc(m.role||'')}</td>
+      <td class="tm">${(m.certifications||[]).join(', ')||'—'}</td>
+      <td><span class="badge b-${m.published!==false?'pub':'draft'}">${m.published!==false?'Visible':'Hidden'}</span></td>
+      <td class="ta">
+        <button class="btn-ic" onclick="editRec('team',${i})">✏️</button>
+        <button class="btn-ic" onclick="delRec('team','${m.id}',loadTeam)">🗑️</button>
+      </td></tr>`).join('');
+  } catch(e) { tb.innerHTML = eRow(5,'Error: '+e.message); toast(e.message,'error'); }
+}
+
+// ── CERTIFICATIONS ─────────────────────────────────────
+async function loadCerts() {
+  const tb = document.getElementById('CERT');
+  tb.innerHTML = loading(5);
+  try {
+    _certs = await getAll('certifications');
+    _certs.sort((a,b)=>(a.sortOrder||0)-(b.sortOrder||0));
+    if (!_certs.length) { tb.innerHTML = eRow(5,'No certifications yet.'); return; }
+    tb.innerHTML = _certs.map((c,i) => `<tr>
+      <td class="tt">${esc(c.vendor||'')}</td>
+      <td>${esc(c.certName||'')}</td>
+      <td class="tm">${esc(c.description||'—')}</td>
+      <td class="tm">${c.sortOrder||0}</td>
+      <td class="ta">
+        <button class="btn-ic" onclick="editRec('cert',${i})">✏️</button>
+        <button class="btn-ic" onclick="delRec('certifications','${c.id}',loadCerts)">🗑️</button>
+      </td></tr>`).join('');
+  } catch(e) { tb.innerHTML = eRow(5,'Error: '+e.message); toast(e.message,'error'); }
+}
+
+// ── SUBMISSIONS ────────────────────────────────────────
+async function loadSubs() {
+  const tb = document.getElementById('SUBT');
+  tb.innerHTML = loading(6);
+  try {
+    _subs = await getAll('submissions');
+    _subs.sort((a,b)=> (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    const filter = document.getElementById('SF')?.value;
+    const data = filter ? _subs.filter(s=>s.status===filter) : _subs;
+    if (!data.length) { tb.innerHTML = eRow(6,'No submissions yet.'); return; }
+    tb.innerHTML = data.map(s => `<tr style="cursor:pointer" onclick="viewSub('${s.id}')">
+      <td><b>${esc(s.firstName||'')} ${esc(s.lastName||'')}</b><br><small style="color:#8b7da0">${esc(s.email||'')}</small></td>
+      <td class="tm">${esc(s.company||'—')}</td>
+      <td><span class="badge b-ind">${esc(s.serviceInterest||'—')}</span></td>
+      <td class="tm">${fmtD(s.createdAt)}</td>
+      <td><span class="badge b-${s.status||'new'}">${s.status||'new'}</span></td>
+      <td class="ta"><button class="btn-ic" onclick="event.stopPropagation();viewSub('${s.id}')">👁</button></td>
+    </tr>`).join('');
+  } catch(e) { tb.innerHTML = eRow(6,'Error: '+e.message); toast(e.message,'error'); }
+}
+window.loadSubs = loadSubs;
+
+window.viewSub = (id) => {
+  const s = _subs.find(x=>x.id===id);
+  if (!s) return;
+  _drType='sub'; _drRec=s;
+  document.getElementById('DT').textContent = `Enquiry — ${s.firstName||''} ${s.lastName||''}`;
+  document.getElementById('DB').innerHTML = `
+    <div class="sd">
+      <div class="sfl"><label>Name</label><p>${esc(s.firstName||'')} ${esc(s.lastName||'')}</p></div>
+      <div class="sfl"><label>Email</label><p><a href="mailto:${esc(s.email)}" style="color:#6b21a8">${esc(s.email||'')}</a></p></div>
+      <div class="sfl"><label>Company</label><p>${esc(s.company||'—')}</p></div>
+      <div class="sfl"><label>Job Title</label><p>${esc(s.jobTitle||'—')}</p></div>
+      <div class="sfl"><label>Company Size</label><p>${esc(s.companySize||'—')}</p></div>
+      <div class="sfl"><label>Service Interest</label><p>${esc(s.serviceInterest||'—')}</p></div>
+      <div class="sfl"><label>Current Platform</label><p>${esc(s.currentPlatform||'—')}</p></div>
+      <div class="sfl"><label>Timeline</label><p>${esc(s.timeline||'—')}</p></div>
+      <div class="sfl"><label>Submitted</label><p>${fmtD(s.createdAt)}</p></div>
+      <div class="sfl"><label>Status</label><p><span class="badge b-${s.status||'new'}">${s.status||'new'}</span></p></div>
+      <div class="smsg"><label style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#8b7da0;display:block;margin-bottom:6px">Message</label>${esc(s.message||'—')}</div>
+      <div style="grid-column:1/-1"><label class="fgl">Internal Notes</label><textarea id="SN" rows="3">${esc(s.notes||'')}</textarea></div>
+    </div>`;
+  document.getElementById('DF').innerHTML = `
+    <select id="SS" style="padding:7px 10px;font-size:.83rem;border:1px solid #e5dff0;border-radius:6px">
+      ${['new','reviewed','responded','archived'].map(st=>`<option value="${st}"${s.status===st?' selected':''}>${st[0].toUpperCase()+st.slice(1)}</option>`).join('')}
+    </select>
+    <button class="btn btn-g" onclick="closeDr()">Close</button>
+    <button class="btn btn-p" onclick="saveSub('${s.id}')">Save</button>`;
+  openDr();
+};
+
+window.saveSub = async (id) => {
+  try {
+    await updateRec('submissions', id, { status: document.getElementById('SS').value, notes: document.getElementById('SN')?.value||'' });
+    toast('Updated','success'); closeDr(); loadSubs(); loadDash();
+  } catch(e) { toast(e.message,'error'); }
+};
+
+// ── SETTINGS ───────────────────────────────────────────
+async function loadSettings() {
+  try {
+    const snap = await getAll('settings');
+    const s = Object.fromEntries(snap.map(r=>[r.id, r.value]));
+    const set = (id,k) => { const el=document.getElementById(id); if(el&&s[k]!==undefined) el.value=s[k]; };
+    set('sh1','hero_line_1'); set('sh2','hero_line_2'); set('sh3','hero_line_3'); set('se','contact_email');
+  } catch(e) {}
+}
+window.saveSettings = async () => {
+  try {
+    const pairs = [['sh1','hero_line_1'],['sh2','hero_line_2'],['sh3','hero_line_3'],['se','contact_email']];
+    for (const [elId, key] of pairs) {
+      const val = document.getElementById(elId)?.value;
+      if (val !== undefined) await setRec('settings', key, { value: val });
+    }
+    toast('Settings saved!','success');
+  } catch(e) { toast(e.message,'error'); }
+};
+
+// ── DRAWER ─────────────────────────────────────────────
+const IND = ['Financial Services','Healthcare','Manufacturing','Public Sector','Retail','Technology','Energy','Other'];
+
+const forms = {
+  case: r => `<div class="fg2">
+    <div class="ff"><label class="fgl">Title *</label><input type="text" id="f0" value="${esc(r?.title||'')}"/></div>
+    <div class="fg"><label class="fgl">Partner / Client *</label><input type="text" id="f1" value="${esc(r?.partner||'')}"/></div>
+    <div class="fg"><label class="fgl">Industry *</label><select id="f2">${IND.map(i=>`<option${r?.industry===i?' selected':''}>${i}</option>`).join('')}</select></div>
+    <div class="fg"><label class="fgl">Platform</label><input type="text" id="f3" value="${esc(r?.platform||'')}"/></div>
+    <div class="fg"><label class="fgl">Status</label><select id="f4"><option value="true"${r?.published!==false?' selected':''}>Published</option><option value="false"${r?.published===false?' selected':''}>Draft</option></select></div>
+    <hr class="fd"/>
+    <div class="ff"><label class="fgl">Summary *</label><textarea id="f5" rows="2">${esc(r?.summary||'')}</textarea></div>
+    <div class="ff"><label class="fgl">Challenge *</label><textarea id="f6" rows="3">${esc(r?.challenge||'')}</textarea></div>
+    <div class="ff"><label class="fgl">Approach *</label><textarea id="f7" rows="4">${esc(r?.approach||'')}</textarea></div>
+    <div class="ff"><label class="fgl">Key Outcome (short)</label><input type="text" id="f8" value="${esc(r?.outcome||'')}"/></div>
+    <div class="ff"><label class="fgl">Full Outcomes (one per line)</label><textarea id="f9" rows="4">${(r?.outcomes||[]).join('\n')}</textarea><p class="fh">Each line = one bullet point</p></div>
+    <div class="ff"><label class="fgl">Tags (comma-separated)</label><input type="text" id="fa" value="${(r?.services||[]).join(', ')}"/></div>
+  </div>`,
+  service: r => `<div class="fg2">
+    <div class="ff"><label class="fgl">Title *</label><input type="text" id="f0" value="${esc(r?.title||'')}"/></div>
+    <div class="fg"><label class="fgl">URL Slug *</label><input type="text" id="f1" value="${esc(r?.slug||'')}"/></div>
+    <div class="fg"><label class="fgl">Sort Order</label><input type="text" id="f2" value="${r?.sortOrder||0}"/></div>
+    <div class="ff"><label class="fgl">Tagline</label><input type="text" id="f3" value="${esc(r?.tagline||'')}"/></div>
+    <div class="ff"><label class="fgl">Description</label><textarea id="f4" rows="4">${esc(r?.description||'')}</textarea></div>
+    <div class="ff"><label class="fgl">Features (one per line)</label><textarea id="f5" rows="5">${(r?.features||[]).join('\n')}</textarea></div>
+    <div class="fg"><label class="fgl">Status</label><select id="f6"><option value="true"${r?.published!==false?' selected':''}>Published</option><option value="false"${r?.published===false?' selected':''}>Draft</option></select></div>
+  </div>`,
+  blog: r => `<div class="fg2">
+    <div class="ff"><label class="fgl">Title *</label><input type="text" id="f0" value="${esc(r?.title||'')}"/></div>
+    <div class="fg"><label class="fgl">Slug *</label><input type="text" id="f1" value="${esc(r?.slug||'')}"/></div>
+    <div class="fg"><label class="fgl">Category</label><input type="text" id="f2" value="${esc(r?.category||'')}"/></div>
+    <div class="ff"><label class="fgl">Excerpt</label><textarea id="f3" rows="2">${esc(r?.excerpt||'')}</textarea></div>
+    <div class="ff"><label class="fgl">Body (Markdown supported)</label><textarea id="f4" rows="12" style="font-size:.83rem;min-height:200px">${esc(r?.body||'')}</textarea></div>
+    <div class="ff"><label class="fgl">Tags (comma-separated)</label><input type="text" id="f5" value="${(r?.tags||[]).join(', ')}"/></div>
+    <div class="fg"><label class="fgl">Status</label><select id="f6"><option value="false"${!r?.published?' selected':''}>Draft</option><option value="true"${r?.published?' selected':''}>Published</option></select></div>
+  </div>`,
+  team: r => `<div class="fg2">
+    <div class="fg"><label class="fgl">Full Name *</label><input type="text" id="f0" value="${esc(r?.name||'')}"/></div>
+    <div class="fg"><label class="fgl">Role *</label><input type="text" id="f1" value="${esc(r?.role||'')}"/></div>
+    <div class="ff"><label class="fgl">Bio</label><textarea id="f2" rows="3">${esc(r?.bio||'')}</textarea></div>
+    <div class="ff"><label class="fgl">Certifications (one per line)</label><textarea id="f3" rows="3">${(r?.certifications||[]).join('\n')}</textarea></div>
+    <div class="ff"><label class="fgl">LinkedIn URL</label><input type="url" id="f4" value="${esc(r?.linkedinUrl||'')}"/></div>
+    <div class="fg"><label class="fgl">Sort Order</label><input type="text" id="f5" value="${r?.sortOrder||0}"/></div>
+    <div class="fg"><label class="fgl">Visibility</label><select id="f6"><option value="true"${r?.published!==false?' selected':''}>Visible</option><option value="false"${r?.published===false?' selected':''}>Hidden</option></select></div>
+  </div>`,
+  cert: r => `<div class="fg2">
+    <div class="fg"><label class="fgl">Vendor *</label><input type="text" id="f0" value="${esc(r?.vendor||'')}"/></div>
+    <div class="fg"><label class="fgl">Cert Name *</label><input type="text" id="f1" value="${esc(r?.certName||'')}"/></div>
+    <div class="ff"><label class="fgl">Description</label><input type="text" id="f2" value="${esc(r?.description||'')}"/></div>
+    <div class="fg"><label class="fgl">Sort Order</label><input type="text" id="f3" value="${r?.sortOrder||0}"/></div>
+    <div class="fg"><label class="fgl">Status</label><select id="f4"><option value="true"${r?.published!==false?' selected':''}>Published</option><option value="false"${r?.published===false?' selected':''}>Hidden</option></select></div>
+  </div>`
+};
+
+const g  = id => document.getElementById(id)?.value?.trim()||null;
+const gB = id => document.getElementById(id)?.value==='true';
+const gL = id => (document.getElementById(id)?.value||'').split('\n').map(s=>s.trim()).filter(Boolean);
+const gC = id => (document.getElementById(id)?.value||'').split(',').map(s=>s.trim()).filter(Boolean);
+
+const builders = {
+  case:    ()=>({ title:g('f0'), partner:g('f1'), industry:g('f2'), platform:g('f3'), published:gB('f4'), summary:g('f5'), challenge:g('f6'), approach:g('f7'), outcome:g('f8'), outcomes:gL('f9'), services:gC('fa') }),
+  service: ()=>({ title:g('f0'), slug:g('f1'), sortOrder:parseInt(g('f2'))||0, tagline:g('f3'), description:g('f4'), features:gL('f5'), published:gB('f6') }),
+  blog:    ()=>({ title:g('f0'), slug:g('f1'), category:g('f2'), excerpt:g('f3'), body:document.getElementById('f4')?.value||'', tags:gC('f5'), published:gB('f6'), publishedAt:gB('f6')?new Date().toISOString():null }),
+  team:    ()=>({ name:g('f0'), role:g('f1'), bio:g('f2'), certifications:gL('f3'), linkedinUrl:g('f4'), sortOrder:parseInt(g('f5'))||0, published:gB('f6') }),
+  cert:    ()=>({ vendor:g('f0'), certName:g('f1'), description:g('f2'), sortOrder:parseInt(g('f3'))||0, published:gB('f4') })
+};
+
+const colMap  = { case:'cases', service:'services', blog:'blog', team:'team', cert:'certifications' };
+const rldMap  = { case:loadCases, service:loadServices, blog:loadBlog, team:loadTeam, cert:loadCerts };
+const dataMap = () => ({ case:_cases, service:_services, blog:_blog, team:_team, cert:_certs });
+
+window.editRec = (type, idx) => { openDr(type, dataMap()[type][idx]); };
+
+window.openDr = (type, rec) => {
+  if (type !== undefined) { _drType=type; _drRec=rec; }
+  if (_drType==='sub' || !forms[_drType]) return;
+  document.getElementById('DT').textContent = _drRec ? `Edit ${titles[_drType]||_drType}` : `New ${titles[_drType]||_drType}`;
+  document.getElementById('DB').innerHTML = forms[_drType](_drRec);
+  document.getElementById('DF').innerHTML = `<button class="btn btn-g" onclick="closeDr()">Cancel</button><button class="btn btn-p" onclick="saveDr()">Save</button>`;
+  document.getElementById('DO').classList.add('open');
+  document.getElementById('DR').classList.add('open');
+};
+
+window.closeDr = () => {
+  document.getElementById('DO').classList.remove('open');
+  document.getElementById('DR').classList.remove('open');
+  _drType=null; _drRec=null;
+};
+
+window.saveDr = async () => {
+  const type=_drType, rec=_drRec;
+  try {
+    const payload = builders[type]();
+    if (rec?.id) await updateRec(colMap[type], rec.id, payload);
+    else await addRec(colMap[type], payload);
+    toast(rec?.id?'Saved!':'Created!','success');
+    closeDr();
+    rldMap[type]?.();
+  } catch(e) { toast('Error: '+e.message,'error'); }
+};
+
+window.delRec = async (col, id, reload) => {
+  if (!confirm('Delete this record? This cannot be undone.')) return;
+  try { await deleteRec(col, id); toast('Deleted','success'); reload?.(); }
+  catch(e) { toast(e.message,'error'); }
+};
+
+// ── UTILS ──────────────────────────────────────────────
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtD(ts){ if(!ts) return '—'; const d=ts?.seconds?new Date(ts.seconds*1000):new Date(ts); return isNaN(d)?'—':d.toLocaleDateString('en-US',{day:'2-digit',month:'short',year:'numeric'}); }
+function eRow(c,m){ return `<tr><td colspan="${c}" style="text-align:center;padding:2rem;color:#8b7da0;font-style:italic">${m}</td></tr>`; }
+function loading(c){ return `<tr><td colspan="${c}" style="text-align:center;padding:1.5rem;color:#8b7da0">Loading…</td></tr>`; }
+function toast(msg,type){ const c=document.getElementById('toast'); const i=document.createElement('div'); i.className='ti '+(type||''); i.textContent=msg; c.appendChild(i); setTimeout(()=>i.remove(),3500); }
+</script>
+</body>
+</html>

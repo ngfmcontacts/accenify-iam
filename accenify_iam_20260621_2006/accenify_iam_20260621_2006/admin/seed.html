@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Accenify IAM — Firebase Seed</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:linear-gradient(135deg,#1a0533,#0c1a3d);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem}
+.card{background:#fff;border-radius:20px;padding:2.5rem;width:100%;max-width:640px;box-shadow:0 24px 64px rgba(0,0,0,.4)}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem;justify-content:center}
+.lm{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,#6b21a8,#2563eb);color:#fff;font-weight:700;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.lt{font-weight:700;font-size:1.1rem;color:#0f0a1a}.lt span{color:#6b21a8}
+h2{font-size:1.2rem;font-weight:700;text-align:center;margin-bottom:.5rem}
+p.sub{font-size:.88rem;color:#4a4060;text-align:center;margin-bottom:2rem;line-height:1.6}
+.log{background:#0f0a1a;border-radius:10px;padding:1.25rem;margin-bottom:1.5rem;min-height:200px;max-height:360px;overflow-y:auto;font-family:monospace;font-size:12px;line-height:1.8}
+.log-line{display:block;padding:1px 0}
+.log-line.ok{color:#4ade80}.log-line.err{color:#f87171}.log-line.info{color:#93c5fd}.log-line.warn{color:#fbbf24}
+.btn{width:100%;padding:14px;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;border:none;background:linear-gradient(135deg,#6b21a8,#2563eb);color:#fff;transition:opacity .2s}
+.btn:hover{opacity:.9}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-back{display:block;text-align:center;margin-top:1rem;font-size:.85rem;color:#6b21a8;text-decoration:none}
+.progress{height:6px;background:#e5dff0;border-radius:10px;margin-bottom:1.5rem;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(135deg,#6b21a8,#2563eb);width:0%;transition:width .3s;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo"><div class="lm">A</div><div class="lt">Accenify <span>IAM</span></div></div>
+  <h2>Firebase Data Seed</h2>
+  <p class="sub">Click the button below to populate your Firebase database with all case studies, services, and certifications in one go.</p>
+  <div class="progress"><div class="progress-bar" id="PB"></div></div>
+  <div class="log" id="LOG"><span class="log-line info">Ready to seed. Click the button below to start.</span></div>
+  <button class="btn" id="BTN" onclick="runSeed()">🚀 Seed Firebase Database</button>
+  <a href="index.html" class="btn-back">← Back to Admin</a>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: "AIzaSyCqOLdme6miP7EoOtorH8QXoFzvAk8WA4g",
+  authDomain: "accenifyiam.firebaseapp.com",
+  projectId: "accenifyiam",
+  storageBucket: "accenifyiam.firebasestorage.app",
+  messagingSenderId: "391770256922",
+  appId: "1:391770256922:web:336f84aca411c46a9a83a3"
+});
+const auth = getAuth(app);
+const db   = getFirestore(app);
+
+// ── SEED DATA ─────────────────────────────────────────
+
+const CASES = [
+  {
+    title: 'Regional CPA Firm Locks Down Client Data with MFA & Conditional Access',
+    partner: 'Regional Accounting Firm (anonymized)',
+    industry: 'Financial Services',
+    platform: 'Microsoft Entra ID',
+    summary: 'A 120-person CPA firm had zero MFA enforcement and shared credentials across client portals. Accenify IAM deployed Conditional Access and phishing-resistant MFA in four weeks.',
+    challenge: 'The firm was storing sensitive client financial data across shared mailboxes and a legacy portal with no MFA. A phishing incident had already compromised one partner account. Their cyber insurer was threatening a premium increase unless controls improved within 60 days.',
+    approach: 'Accenify IAM conducted a rapid access audit, cleaned up stale accounts in Active Directory, deployed Microsoft Entra ID Conditional Access policies, and rolled out Microsoft Authenticator to all 120 staff with same-day helpdesk support. Legacy shared accounts were eliminated and replaced with service principals.',
+    outcome: 'MFA live for all 120 staff in 4 weeks',
+    outcomes: ['MFA enforced across all 120 users within 4 weeks','Cyber insurance renewal passed — premium held flat','All shared credentials eliminated and replaced','Conditional Access blocking sign-ins from outside approved locations','Zero phishing-related incidents in the 6 months following deployment'],
+    services: ['MFA','Microsoft Entra','Conditional Access','SSO'],
+    published: true
+  },
+  {
+    title: 'Healthcare Staffing Company Achieves HIPAA-Ready Access Controls',
+    partner: 'Healthcare Staffing Company (anonymized)',
+    industry: 'Healthcare',
+    platform: 'Okta Workforce Identity',
+    summary: 'A 200-person healthcare staffing firm needed HIPAA-compliant access controls before onboarding a major hospital network client. Accenify IAM delivered an Okta SSO and automated provisioning rollout in six weeks.',
+    challenge: 'The company was manually provisioning access to 14 healthcare applications via spreadsheet. Staff turnover was high, offboarding was inconsistent, and a HIPAA compliance gap assessment had flagged excessive access as a material risk.',
+    approach: 'We implemented Okta as the identity provider, integrated their HRIS for automated provisioning and deprovisioning, and built role-based access groups aligned to job function. Access certification workflows were configured to run quarterly.',
+    outcome: 'HIPAA audit passed, hospital contract secured',
+    outcomes: ['Okta SSO deployed across all 14 healthcare applications in 6 weeks','Automated provisioning reduced new-hire access time from 3 days to 2 hours','HIPAA access control audit passed — hospital network contract secured','Quarterly access reviews automated end-to-end','Offboarding process now completes in under 15 minutes'],
+    services: ['SSO','Okta','HIPAA','IGA','Automated Provisioning'],
+    published: true
+  },
+  {
+    title: 'SaaS Startup Builds Zero Trust Foundation Before Series A',
+    partner: 'B2B SaaS Company (anonymized)',
+    industry: 'Technology',
+    platform: 'Okta + AWS IAM',
+    summary: 'A 35-person SaaS startup needed a credible security posture ahead of a Series A fundraise. Accenify IAM built their identity and access foundation in three weeks — including SSO, MFA, and AWS IAM least privilege.',
+    challenge: 'The founding team had been sharing AWS root credentials and using personal Google accounts to access production systems. A Series A investor due diligence checklist flagged identity and access controls as a requirement before closing. They had three weeks.',
+    approach: 'Accenify IAM implemented Okta for workforce SSO and MFA, replaced the shared AWS root access with role-based IAM policies enforcing least privilege, and configured AWS SSO for developer access. We also drafted their access control policy documentation to satisfy investor due diligence.',
+    outcome: 'Series A due diligence passed on identity',
+    outcomes: ['AWS root credentials eliminated — all access via IAM roles within 3 weeks','Okta SSO and MFA live for all 35 employees','Least privilege enforced across all AWS accounts','Investor due diligence on access controls: passed','Access control policy documentation delivered for SOC 2 Type I roadmap'],
+    services: ['Zero Trust','Okta','AWS IAM','SSO','MFA','SOC 2'],
+    published: true
+  },
+  {
+    title: 'Law Firm Eliminates Shared Admin Passwords with CyberArk',
+    partner: 'Mid-size Law Firm (anonymized)',
+    industry: 'Financial Services',
+    platform: 'CyberArk Privilege Cloud',
+    summary: 'A 300-attorney law firm was sharing a single local admin password across all workstations. Accenify IAM deployed CyberArk Privilege Cloud and eliminated shared credentials across their entire estate.',
+    challenge: 'The IT team of 6 was managing 350 endpoints with one shared local admin password — unchanged for over three years. An ABA cybersecurity assessment flagged this as a critical risk. Client confidentiality obligations made a breach potentially catastrophic.',
+    approach: 'We deployed CyberArk Privilege Cloud, vaulted and rotated the local admin credentials across all endpoints via the Discovery & Audit module, and implemented Just-in-Time access for IT staff. Session recording was activated for all privileged sessions.',
+    outcome: 'All shared admin credentials eliminated',
+    outcomes: ['Shared local admin password eliminated across all 350 endpoints','CyberArk Privilege Cloud live in 8 weeks','Just-in-Time privileged access for all 6 IT staff','100% of privileged sessions recorded and auditable','ABA cybersecurity assessment: remediation complete'],
+    services: ['PAM','CyberArk','JIT Access','Privilege Cloud'],
+    published: true
+  },
+  {
+    title: 'Manufacturing SMB Passes Cyber Insurance Audit with IAM Overhaul',
+    partner: 'Industrial Manufacturer (anonymized)',
+    industry: 'Manufacturing',
+    platform: 'Microsoft Entra ID + Intune',
+    summary: 'A 180-person manufacturer was at risk of losing cyber insurance coverage due to poor access controls. Accenify IAM delivered an MFA and device compliance rollout that satisfied their insurer in five weeks.',
+    challenge: 'The manufacturer received a letter from their cyber insurer requiring evidence of MFA on all remote access and device compliance within 90 days or face cancellation. Their IT team had no IAM experience and needed a partner fast.',
+    approach: 'Accenify IAM deployed Microsoft Entra ID MFA and Conditional Access for all 180 users, integrated Intune for device compliance policies, and configured VPN-less remote access via Entra Application Proxy. We produced the insurer evidence pack.',
+    outcome: 'Cyber insurance retained',
+    outcomes: ['MFA deployed to all 180 users in 5 weeks','Device compliance enforced via Intune across all corporate devices','Cyber insurance retained — insurer requirements fully satisfied','VPN eliminated for remote workers — replaced with Entra Application Proxy','Evidence pack delivered: ready for annual insurer renewal'],
+    services: ['MFA','Microsoft Entra','Intune','Conditional Access','Cyber Insurance'],
+    published: true
+  }
+];
+
+const SERVICES = [
+  { slug:'iga', title:'Identity Governance & Administration', tagline:'Control who has access to what — and prove it.', description:'Effective IGA is the backbone of access control. We help you implement and optimize IGA platforms that automate the full identity lifecycle — from onboarding and role assignment through periodic review to offboarding.', features:['Role-based access control (RBAC) & role mining','Access certification campaigns & remediation','Segregation of duties (SoD) conflict detection','Automated provisioning & deprovisioning','SailPoint IdentityNow/IIQ, Saviynt, One Identity'], sortOrder:1, published:true },
+  { slug:'pam', title:'Privileged Access Management', tagline:'Lock down your most dangerous accounts.', description:'Privileged accounts are the keys to your kingdom. Accenify IAM architects PAM solutions that vault credentials, enforce least privilege, and create a full audit trail for every privileged session.', features:['Privileged credential vaulting & rotation','Just-in-time (JIT) access provisioning','Session monitoring, recording & alerting','Endpoint privilege management (EPM)','CyberArk, BeyondTrust, Delinea deployments'], sortOrder:2, published:true },
+  { slug:'zero-trust', title:'Zero Trust Architecture', tagline:'Never trust. Always verify.', description:'The perimeter is gone. Zero Trust means every access request is continuously verified against identity, device posture, and context. We design and implement Zero Trust frameworks aligned to NIST 800-207.', features:['Zero Trust maturity assessment & gap analysis','Micro-segmentation strategy','Continuous authentication & adaptive access','Device trust & endpoint compliance','Microsoft Entra, Zscaler, Google BeyondCorp'], sortOrder:3, published:true },
+  { slug:'iam-strategy', title:'IAM Strategy & Roadmap', tagline:'A plan before a platform.', description:'Before selecting a platform, you need a plan. Our strategy practice runs vendor-neutral maturity assessments and produces a prioritized roadmap aligned to your business objectives.', features:['IAM maturity assessment (CMMI-aligned)','Current-state discovery & gap analysis','Target operating model design','Business case & vendor selection support','Program governance & change management'], sortOrder:4, published:true },
+  { slug:'sso-mfa', title:'SSO & MFA Implementation', tagline:'One login. Properly secured.', description:'Frictionless, secure access starts with getting SSO and MFA right. We implement federated identity solutions with adaptive, risk-based authentication across cloud, hybrid, and on-premise environments.', features:['SAML 2.0, OAuth 2.0 & OIDC integration','Adaptive MFA with risk-based step-up','Passwordless authentication programs','Legacy application integration via proxy','Okta, Microsoft Entra, Ping, ForgeRock'], sortOrder:5, published:true },
+  { slug:'compliance', title:'Compliance & Audit Readiness', tagline:'Pass the audit. Every time.', description:'We align your IAM controls to the frameworks your auditors care about and ensure you can demonstrate compliance at any moment — not just during audit season.', features:['Access review automation for SOX & CCPA','Control mapping to ISO 27001 & NIST CSF','CMMC & state privacy law assessment','Audit evidence pack preparation','Remediation program management'], sortOrder:6, published:true },
+  { slug:'passwordless', title:'Passwordless Authentication', tagline:'Eliminate the weakest link.', description:'Passwords are the weakest link in your identity chain. Accenify IAM designs and delivers passwordless programs that replace the password entirely with cryptographic, user-friendly authentication.', features:['FIDO2 / WebAuthn passkey strategy & deployment','Windows Hello for Business & platform authenticators','Hardware security keys (YubiKey, FEITIAN) for privileged users','Certificate-based authentication (CBA) for legacy environments','Magic link & biometric authentication for consumer apps'], sortOrder:7, published:true }
+];
+
+const CERTS = [
+  { vendor:'SailPoint', certName:'IdentityNow & IIQ Certified', description:'Full platform certification across SailPoint\'s IGA suite', sortOrder:1, published:true },
+  { vendor:'CyberArk', certName:'Defender & Sentry Certified', description:'PAM deployment and operations certification', sortOrder:2, published:true },
+  { vendor:'Okta', certName:'Certified Consultant', description:'Workforce and customer identity implementation', sortOrder:3, published:true },
+  { vendor:'Microsoft', certName:'Entra ID & Azure AD Expert', description:'Deep expertise in Microsoft identity platform', sortOrder:4, published:true },
+  { vendor:'Saviynt', certName:'IGA & PAM Specialist', description:'Cloud-native identity governance specialist', sortOrder:5, published:true },
+  { vendor:'BeyondTrust', certName:'Privilege Solutions Certified', description:'Endpoint and remote access privilege management', sortOrder:6, published:true }
+];
+
+const SETTINGS = [
+  { id:'hero_line_1', value:'Secure the right access.' },
+  { id:'hero_line_2', value:'For the right people.' },
+  { id:'hero_line_3', value:'At the right time.' },
+  { id:'contact_email', value:'hello@accenify.com' }
+];
+
+// ── SEED RUNNER ───────────────────────────────────────
+
+let total = CASES.length + SERVICES.length + CERTS.length + SETTINGS.length;
+let done  = 0;
+
+function log(msg, type='info') {
+  const el = document.getElementById('LOG');
+  const line = document.createElement('span');
+  line.className = 'log-line ' + type;
+  line.textContent = msg;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function progress() {
+  done++;
+  document.getElementById('PB').style.width = Math.round((done/total)*100) + '%';
+}
+
+async function clearCollection(col) {
+  const snap = await getDocs(collection(db, col));
+  const dels = snap.docs.map(d => deleteDoc(doc(db, col, d.id)));
+  await Promise.all(dels);
+  return snap.docs.length;
+}
+
+window.runSeed = async () => {
+  const btn = document.getElementById('BTN');
+  btn.disabled = true;
+  btn.textContent = 'Seeding…';
+  document.getElementById('LOG').innerHTML = '';
+  done = 0;
+
+  // Check auth
+  if (!auth.currentUser) {
+    log('⚠ You need to be logged in. Enter your admin credentials:', 'warn');
+    const email = prompt('Admin email:');
+    const pass  = prompt('Admin password:');
+    if (!email || !pass) { log('✗ Cancelled.', 'err'); btn.disabled=false; btn.textContent='🚀 Seed Firebase Database'; return; }
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      log('✓ Signed in as ' + email, 'ok');
+    } catch(e) {
+      log('✗ Login failed: ' + e.message, 'err');
+      btn.disabled=false; btn.textContent='🚀 Seed Firebase Database';
+      return;
+    }
+  } else {
+    log('✓ Already signed in as ' + auth.currentUser.email, 'ok');
+  }
+
+  try {
+    // ── Clear existing data ──────────────────────────
+    log('⟳ Clearing existing data…', 'info');
+    const [c1,c2,c3] = await Promise.all([clearCollection('cases'), clearCollection('services'), clearCollection('certifications')]);
+    log(`  Removed ${c1} case studies, ${c2} services, ${c3} certifications`, 'info');
+
+    // ── Seed Case Studies ────────────────────────────
+    log('⟳ Seeding case studies…', 'info');
+    for (const c of CASES) {
+      await addDoc(collection(db, 'cases'), { ...c, createdAt: serverTimestamp() });
+      log('  ✓ ' + c.title.slice(0,60) + '…', 'ok');
+      progress();
+    }
+
+    // ── Seed Services ────────────────────────────────
+    log('⟳ Seeding services…', 'info');
+    for (const s of SERVICES) {
+      await addDoc(collection(db, 'services'), { ...s, createdAt: serverTimestamp() });
+      log('  ✓ ' + s.title, 'ok');
+      progress();
+    }
+
+    // ── Seed Certifications ──────────────────────────
+    log('⟳ Seeding certifications…', 'info');
+    for (const c of CERTS) {
+      await addDoc(collection(db, 'certifications'), { ...c });
+      log('  ✓ ' + c.vendor + ' — ' + c.certName, 'ok');
+      progress();
+    }
+
+    // ── Seed Settings ────────────────────────────────
+    log('⟳ Seeding site settings…', 'info');
+    for (const s of SETTINGS) {
+      await setDoc(doc(db, 'settings', s.id), { value: s.value });
+      log('  ✓ ' + s.id + ' = "' + s.value + '"', 'ok');
+      progress();
+    }
+
+    document.getElementById('PB').style.width = '100%';
+    log('', 'info');
+    log('✅ All done! Firebase is fully seeded.', 'ok');
+    log('→ Go back to the admin panel to see your data.', 'ok');
+    btn.textContent = '✅ Seeding Complete';
+    btn.style.background = '#065f46';
+
+  } catch(e) {
+    log('✗ Error: ' + e.message, 'err');
+    log('  Make sure Firestore rules are published and you are authenticated.', 'warn');
+    btn.disabled = false;
+    btn.textContent = '🚀 Retry Seed';
+  }
+};
+</script>
+</body>
+</html>
